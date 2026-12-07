@@ -1,0 +1,16 @@
+# Virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local SQLite database (auto-created & seeded on startup)
+lifesync.db
+*.sqlite3
+
+# OS & Editor files
+.DS_Store
+Thumbs.db

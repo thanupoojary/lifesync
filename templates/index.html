@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LifeSync — Understand Your Body Through Your Lifestyle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <!-- Top Educational & Privacy Trust Strip -->
+  <div class="trust-strip" role="note">
+    <div class="container trust-strip__inner">
+      <span class="trust-pill">
+        <span class="dot-live" aria-hidden="true"></span>
+        Local-First Privacy: Data stored locally in SQLite
+      </span>
+      <span class="trust-text">
+        Educational lifestyle insights only — not medical advice or diagnosis.
+      </span>
+    </div>
+  </div>
+
+  <!-- Primary Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a href="#home" class="brand" data-nav="home" aria-label="LifeSync Home">
+        <span class="brand__logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0ea5e9" />
+                <stop offset="50%" stop-color="#0d9488" />
+                <stop offset="100%" stop-color="#10b981" />
+              </linearGradient>
+            </defs>
+            <rect width="36" height="36" rx="10" fill="url(#brandGrad)" />
+            <path d="M8 19h4.5l2.5-6 3.5 11 3-7 2 2H28" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="brand__text">
+          <strong>LifeSync</strong>
+          <small>BETATHON 2026</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <button class="nav-btn active" data-section="home">Home</button>
+        <button class="nav-btn" data-section="profile">Profile</button>
+        <button class="nav-btn" data-section="tracker">Daily Tracker</button>
+        <button class="nav-btn" data-section="analysis">Body Analysis</button>
+        <button class="nav-btn" data-section="dashboard">Dashboard</button>
+        <button class="nav-btn" data-section="body-map">Body Map</button>
+        <button class="nav-btn" data-section="weekly-report">Weekly Report</button>
+      </nav>
+
+      <div class="nav-user-chip" id="navUserChip" title="Active User Profile">
+        <span class="avatar-circle" id="navAvatar">L</span>
+        <span id="navUserName">Guest</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-shell">
+    <!-- Toast Notification -->
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+    <!-- =========================================================
+         SECTION A: HOME PAGE
+    ========================================================== -->
+    <section id="section-home" class="page-section active" aria-labelledby="home-title">
+      <div class="container">
+        <div class="hero">
+          <div class="hero__content">
+            <div class="eyebrow-badge">
+              <span class="pulse-dot"></span>
+              Lifestyle Physiology &amp; Habit Intelligence
+            </div>
+            <h1 id="home-title" class="hero__title">
+              LifeSync — <span class="gradient-text">Understand Your Body</span> Through Your Lifestyle
+            </h1>
+            <p class="hero__tagline">"Every Action Writes a Story."</p>
+            <p class="hero__desc">
+              Your daily sleep, meals, hydration, movement, screen exposure, stress, and focus do not happen in isolation.
+              LifeSync connects your everyday habits to internal physiological processes and external physical changes — turning raw logs into clear, educational cause-and-effect insights.
+            </p>
+            <div class="hero__actions">
+              <button class="btn btn-primary btn-lg" id="getStartedBtn">
+                Get Started
+                <svg viewBox="0 0 20 20" fill="currentColor" class="btn-icon"><path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd" /></svg>
+              </button>
+              <button class="btn btn-secondary btn-lg" data-goto="dashboard">
+                Explore Smart Dashboard
+              </button>
+              <button class="btn btn-ghost btn-lg" data-goto="body-map">
+                Interactive Body Map
+              </button>
+            </div>
+            <div class="hero__meta">
+              <div class="meta-stat">
+                <strong>7</strong>
+                <span>Connected Habit Signals</span>
+              </div>
+              <div class="meta-stat">
+                <strong>5</strong>
+                <span>Interactive Body Systems</span>
+              </div>
+              <div class="meta-stat">
+                <strong>100%</strong>
+                <span>Local SQLite Privacy</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero__visual">
+            <div class="hero-card">
+              <div class="hero-card__header">
+                <span>Live Cause-and-Effect Preview</span>
+                <span class="badge badge-teal">7-Factor Engine</span>
+              </div>
+              <div class="cause-chain">
+                <div class="chain-node">
+                  <span class="chain-tag">Lifestyle Choice</span>
+                  <strong>7.5h Sleep + 2.5L Water</strong>
+                </div>
+                <div class="chain-arrow" aria-hidden="true">↓</div>
+                <div class="chain-node chain-node--mid">
+                  <span class="chain-tag">Internal Process</span>
+                  <strong>Steady Plasma Volume &amp; Glymphatic Recovery</strong>
+                </div>
+                <div class="chain-arrow" aria-hidden="true">↓</div>
+                <div class="chain-node chain-node--end">
+                  <span class="chain-tag">External Outcome</span>
+                  <strong>Calmer Mood, Clearer Focus &amp; Sustained Energy</strong>
+                </div>
+              </div>
+              <div class="mini-pillars">
+                <span class="pillar-chip">Sleep</span>
+                <span class="pillar-chip">Nutrition</span>
+                <span class="pillar-chip">Activity</span>
+                <span class="pillar-chip">Hydration</span>
+                <span class="pillar-chip">Screens</span>
+                <span class="pillar-chip">Stress</span>
+                <span class="pillar-chip">Focus</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- How LifeSync Works Grid -->
+        <div class="section-block">
+          <div class="section-heading">
+            <h2>Beyond Simple Step Counting</h2>
+            <p>LifeSync bridges daily choices, internal body systems, and noticeable physical &amp; mental outcomes.</p>
+          </div>
+          <div class="feature-grid">
+            <article class="feature-card" data-goto="profile">
+              <div class="feature-icon icon-blue">👤</div>
+              <h3>1. Personal Context</h3>
+              <p>Set your name, age, routine type, and daily sleep and hydration targets so insights match your lifestyle.</p>
+            </article>
+            <article class="feature-card" data-goto="tracker">
+              <div class="feature-icon icon-teal">📝</div>
+              <h3>2. Daily Habit Log</h3>
+              <p>Track sleep, food quality, water, movement, screen exposure, stress, and mental focus in under a minute.</p>
+            </article>
+            <article class="feature-card" data-goto="analysis">
+              <div class="feature-icon icon-green">🧠</div>
+              <h3>3. Body Analysis</h3>
+              <p>Read clear cause-and-effect explanations of how today's habits support or strain your internal systems.</p>
+            </article>
+            <article class="feature-card" data-goto="body-map">
+              <div class="feature-icon icon-cyan">🫀</div>
+              <h3>4. Interactive Body Map</h3>
+              <p>Click habits or body systems to illuminate physiological pathways and see your real data in action.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION B: USER PROFILE
+    ========================================================== -->
+    <section id="section-profile" class="page-section" aria-labelledby="profile-title">
+      <div class="container">
+        <div class="page-header">
+          <div>
+            <span class="section-kicker">Step 1 · Personalize Your Baseline</span>
+            <h2 id="profile-title">User Profile &amp; Lifestyle Context</h2>
+            <p>Tell LifeSync a little about yourself so your daily goals and educational explanations stay relevant.</p>
+          </div>
+          <div class="privacy-box">
+            <strong>Privacy First:</strong> Your profile stays strictly in your local SQLite database. No external cloud upload.
+          </div>
+        </div>
+
+        <div class="two-col-grid">
+          <form id="profileForm" class="card form-card" novalidate>
+            <div class="card__header">
+              <h3>Profile Details</h3>
+              <span class="badge badge-blue" id="profileSavedBadge">Ready</span>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="profileName">Full Name <span class="req">*</span></label>
+                <input type="text" id="profileName" name="name" placeholder="e.g., Aarav Sharma" maxlength="60" required />
+                <small class="error-msg" id="err-profileName"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="profileAge">Age (years) <span class="req">*</span></label>
+                <input type="number" id="profileAge" name="age" min="13" max="110" placeholder="e.g., 21" required />
+                <small class="error-msg" id="err-profileAge"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="profileRoutine">Primary Daily Routine <span class="req">*</span></label>
+                <select id="profileRoutine" name="routine_type" required>
+                  <option value="Student">College Student (Classes &amp; Study)</option>
+                  <option value="Desk / Tech Worker">Desk / Tech Worker (Screen-Heavy)</option>
+                  <option value="Active / Field Work">Active / On-Your-Feet Routine</option>
+                  <option value="Balanced Hybrid">Balanced Hybrid Schedule</option>
+                </select>
+                <small class="error-msg" id="err-profileRoutine"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="profileGoalFocus">Primary Wellness Focus</label>
+                <select id="profileGoalFocus" name="wellness_focus">
+                  <option value="Better Sleep &amp; Recovery">Better Sleep &amp; Recovery</option>
+                  <option value="Mental Focus &amp; Calm">Mental Focus &amp; Calm</option>
+                  <option value="Consistent Energy &amp; Nutrition">Consistent Energy &amp; Nutrition</option>
+                  <option value="Hydration &amp; Movement">Hydration &amp; Movement</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="profileSleepTarget">Target Sleep (hours/night) <span class="req">*</span></label>
+                <input type="number" id="profileSleepTarget" name="sleep_target" step="0.5" min="5" max="12" value="8" required />
+                <small class="error-msg" id="err-profileSleepTarget"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="profileWaterTarget">Target Water Intake (liters/day) <span class="req">*</span></label>
+                <input type="number" id="profileWaterTarget" name="water_target" step="0.1" min="1" max="6" value="2.5" required />
+                <small class="error-msg" id="err-profileWaterTarget"></small>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="profileBio">Basic Lifestyle Notes (Optional)</label>
+              <textarea id="profileBio" name="lifestyle_notes" rows="3" maxlength="300" placeholder="e.g., Preparing for semester exams, trying to cut late-night phone scrolling and stay hydrated."></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Save Profile</button>
+              <button type="button" class="btn btn-secondary" data-goto="tracker">Continue to Daily Tracker →</button>
+            </div>
+          </form>
+
+          <aside class="card summary-sidecard">
+            <div class="card__header">
+              <h3>Active Profile Summary</h3>
+            </div>
+            <div class="profile-preview" id="profilePreview">
+              <div class="profile-preview__top">
+                <div class="avatar-lg" id="previewAvatar">A</div>
+                <div>
+                  <h4 id="previewName">Loading...</h4>
+                  <p id="previewSubtitle">—</p>
+                </div>
+              </div>
+              <div class="profile-stats-list">
+                <div class="p-stat"><span>Wellness Focus</span><strong id="previewFocus">—</strong></div>
+                <div class="p-stat"><span>Sleep Goal</span><strong id="previewSleepGoal">—</strong></div>
+                <div class="p-stat"><span>Water Goal</span><strong id="previewWaterGoal">—</strong></div>
+                <div class="p-stat"><span>Total Logged Days</span><strong id="previewLogCount">0</strong></div>
+              </div>
+              <div class="note-callout">
+                <strong>Educational Disclaimer</strong>
+                <p>LifeSync analyzes general lifestyle patterns for self-awareness and learning. It does not diagnose conditions or replace professional healthcare guidance.</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION C: DAILY LIFESTYLE TRACKER
+    ========================================================== -->
+    <section id="section-tracker" class="page-section" aria-labelledby="tracker-title">
+      <div class="container">
+        <div class="page-header">
+          <div>
+            <span class="section-kicker">Step 2 · Log Your Daily Habits</span>
+            <h2 id="tracker-title">Daily Lifestyle Tracker</h2>
+            <p>Enter today's 7 lifestyle signals or pick a past date to update. Every entry recalculates your Body Analysis, Dashboard, and Weekly Report.</p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn btn-ghost" id="fillBalancedSampleBtn">Fill Balanced Day</button>
+            <button type="button" class="btn btn-ghost" id="fillStressedSampleBtn">Try High-Stress Day</button>
+          </div>
+        </div>
+
+        <form id="trackerForm" class="card tracker-form" novalidate>
+          <div class="tracker-top-row">
+            <div class="form-group">
+              <label for="entryDate">Log Date <span class="req">*</span></label>
+              <input type="date" id="entryDate" name="entry_date" required />
+              <small class="error-msg" id="err-entryDate"></small>
+            </div>
+            <div class="live-score-preview">
+              <span>Live Harmony Estimate</span>
+              <strong id="liveHarmonyEstimate">—</strong>
+            </div>
+          </div>
+
+          <div class="tracker-grid">
+            <!-- 1. Sleep -->
+            <div class="tracker-tile">
+              <div class="tile-head">
+                <span class="tile-icon">🌙</span>
+                <div>
+                  <h4>Sleep Duration</h4>
+                  <small>Recovery &amp; brain clearance</small>
+                </div>
+                <span class="tile-val" id="val-sleep">7.5 hrs</span>
+              </div>
+              <div class="form-group">
+                <label for="sleepHours">Hours slept (0 – 16 hrs) <span class="req">*</span></label>
+                <input type="range" id="sleepHoursRange" min="0" max="14" step="0.5" value="7.5" class="range-slider" />
+                <input type="number" id="sleepHours" name="sleep_hours" min="0" max="16" step="0.5" value="7.5" required />
+                <small class="error-msg" id="err-sleepHours"></small>
+              </div>
+              <div class="form-group">
+                <label for="sleepQuality">Sleep Restfulness</label>
+                <select id="sleepQuality" name="sleep_quality">
+                  <option value="Restful">Restful &amp; Continuous</option>
+                  <option value="Moderate" selected>Moderate / Light</option>
+                  <option value="Fragmented">Fragmented / Restless</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- 2. Nutrition -->
+            <div class="tracker-tile">
+              <div class="tile-head">
+                <span class="tile-icon">🥗</span>
+                <div>
+                  <h4>Food &amp; Nutrition</h4>
+                  <small>Fuel, micronutrients &amp; gut balance</small>
+                </div>
+                <span class="tile-val" id="val-food">Balanced</span>
+              </div>
+              <div class="form-group">
+                <label for="foodQuality">Overall Meal Pattern <span class="req">*</span></label>
+                <select id="foodQuality" name="food_quality" required>
+                  <option value="Whole &amp; Balanced">Whole &amp; Balanced (veggies, protein, steady meals)</option>
+                  <option value="Mostly Balanced">Mostly Balanced (minor processed snacks)</option>
+                  <option value="Irregular / Rushed">Irregular / Skipped Meals</option>
+                  <option value="Heavy Sugar / Ultra-Processed">Heavy Sugar / Ultra-Processed / Fried</option>
+                </select>
+                <small class="error-msg" id="err-foodQuality"></small>
+              </div>
+              <div class="form-group">
+                <label for="nutritionScore">Nutrient &amp; Whole-Food Score (1 – 10) <span class="req">*</span></label>
+                <input type="range" id="nutritionScoreRange" min="1" max="10" step="1" value="7" class="range-slider" />
+                <input type="number" id="nutritionScore" name="nutrition_score" min="1" max="10" value="7" required />
+                <small class="error-msg" id="err-nutritionScore"></small>
+              </div>
+            </div>
+
+            <!-- 3. Water Intake -->
+            <div class="tracker-tile">
+              <div class="tile-head">
+                <span class="tile-icon">💧</span>
+                <div>
+                  <h4>Water Intake</h4>
+                  <small>Circulation &amp; cellular hydration</small>
+                </div>
+                <span class="tile-val" id="val-water">2.4 L</span>
+              </div>
+              <div class="form-group">
+                <label for="waterLiters">Liters consumed (0 – 8 L) <span class="req">*</span></label>
+                <input type="range" id="waterLitersRange" min="0" max="6" step="0.1" value="2.4" class="range-slider" />
+                <input type="number" id="waterLiters" name="water_liters" min="0" max="8" step="0.1" value="2.4" required />
+                <small class="error-msg" id="err-waterLiters"></small>
+              </div>
+              <p class="helper-hint" id="waterGlassHint">≈ 10 standard glasses (250 ml each)</p>
+            </div>
+
+            <!-- 4. Physical Activity -->
+            <div class="tracker-tile">
+              <div class="tile-head">
+                <span class="tile-icon">🏃</span>
+                <div>
+                  <h4>Physical Activity</h4>
+                  <small>Cardiovascular &amp; muscular stimulus</small>
+                </div>
+                <span class="tile-val" id="val-activity">40 min</span>
+              </div>
+              <div class="form-group">
+                <label for="activityMinutes">Active minutes (0 – 360 min) <span class="req">*</span></label>
+                <input type="range" id="activityMinutesRange" min="0" max="180" step="5" value="40" class="range-slider" />
+                <input type="number" id="activityMinutes" name="activity_minutes" min="0" max="360" step="1" value="40" required />
+                <small class="error-msg" id="err-activityMinutes"></small>
+              </div>
+              <div class="form-group">
+                <label for="activityIntensity">Movement Intensity</label>
+                <select id="activityIntensity" name="activity_intensity">
+                  <option value="Light">Light (Walking, stretching)</option>
+                  <option value="Moderate" selected>Moderate (Brisk walk, cycling, yoga)</option>
+                  <option value="Vigorous">Vigorous (Running, sports, strength)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- 5. Screen Time -->
+            <div class="tracker-tile">
+              <div class="tile-head">
+                <span class="tile-icon">📱</span>
+                <div>
+                  <h4>Screen Time</h4>
+                  <small>Visual load &amp; circadian cue</small>
+                </div>
+                <span class="tile-val" id="val-screen">4.5 hrs</span>
+              </div>
+              <div class="form-group">
+                <label for="screenHours">Total screen hours (0 – 18 hrs) <span class="req">*</span></label>
+                <input type="range" id="screenHoursRange" min="0" max="16" step="0.5" value="4.5" class="range-slider" />
+                <input type="number" id="screenHours" name="screen_hours" min="0" max="18" step="0.5" value="4.5" required />
+                <small class="error-msg" id="err-screenHours"></small>
+              </div>
+              <label class="checkbox-row">
+                <input type="checkbox" id="lateScreen" name="late_screen" />
+                <span>Heavy screens within 1 hour of bedtime</span>
+              </label>
+            </div>
+
+            <!-- 6. Stress Level -->
+            <div class="tracker-tile">
+              <div class="tile-head">
+                <span class="tile-icon">⚡</span>
+                <div>
+                  <h4>Stress Level</h4>
+                  <small>Autonomic &amp; cortisol load</small>
+                </div>
+                <span class="tile-val" id="val-stress">4 / 10</span>
+              </div>
+              <div class="form-group">
+                <label for="stressLevel">Perceived stress (1 = Calm, 10 = Overwhelmed) <span class="req">*</span></label>
+                <input type="range" id="stressLevelRange" min="1" max="10" step="1" value="4" class="range-slider" />
+                <input type="number" id="stressLevel" name="stress_level" min="1" max="10" value="4" required />
+                <small class="error-msg" id="err-stressLevel"></small>
+              </div>
+              <p class="helper-hint" id="stressAnchorHint">Manageable alertness</p>
+            </div>
+
+            <!-- 7. Mental Focus -->
+            <div class="tracker-tile">
+              <div class="tile-head">
+                <span class="tile-icon">🎯</span>
+                <div>
+                  <h4>Mental Focus</h4>
+                  <small>Cognitive clarity &amp; attention span</small>
+                </div>
+                <span class="tile-val" id="val-focus">8 / 10</span>
+              </div>
+              <div class="form-group">
+                <label for="focusLevel">Focus &amp; clarity (1 = Foggy, 10 = Sharp) <span class="req">*</span></label>
+                <input type="range" id="focusLevelRange" min="1" max="10" step="1" value="8" class="range-slider" />
+                <input type="number" id="focusLevel" name="focus_level" min="1" max="10" value="8" required />
+                <small class="error-msg" id="err-focusLevel"></small>
+              </div>
+              <p class="helper-hint" id="focusAnchorHint">Strong sustained attention</p>
+            </div>
+
+            <!-- Notes -->
+            <div class="tracker-tile tracker-tile--notes">
+              <div class="tile-head">
+                <span class="tile-icon">🗒️</span>
+                <div>
+                  <h4>Daily Context Note</h4>
+                  <small>Optional reflection</small>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="dailyNotes">How did your body feel today?</label>
+                <textarea id="dailyNotes" name="notes" rows="4" maxlength="300" placeholder="e.g., Afternoon slump after a sugary lunch, felt much better after an evening walk."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions tracker-actions">
+            <button type="submit" class="btn btn-primary btn-lg">Save &amp; Analyze Today's Story</button>
+            <button type="button" class="btn btn-secondary" data-goto="analysis">View Body Analysis</button>
+          </div>
+        </form>
+
+        <!-- Recent Logs Quick History -->
+        <div class="card history-card">
+          <div class="card__header">
+            <h3>Logged Days History</h3>
+            <span class="muted-text">Click any day to load it into the form or inspect it</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="historyTable">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Sleep</th>
+                  <th>Nutrition</th>
+                  <th>Water</th>
+                  <th>Activity</th>
+                  <th>Screens</th>
+                  <th>Stress</th>
+                  <th>Focus</th>
+                  <th>Harmony</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="historyTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION D: INTELLIGENT BODY ANALYSIS
+    ========================================================== -->
+    <section id="section-analysis" class="page-section" aria-labelledby="analysis-title">
+      <div class="container">
+        <div class="page-header">
+          <div>
+            <span class="section-kicker">Core Intelligence · Cause &amp; Effect</span>
+            <h2 id="analysis-title">Intelligent Body Analysis</h2>
+            <p>Understand how your logged choices trigger internal physiological responses and external physical changes.</p>
+          </div>
+          <div class="header-actions">
+            <label class="inline-select-label" for="analysisDateSelect">Analyzing Date:</label>
+            <select id="analysisDateSelect" class="compact-select"></select>
+          </div>
+        </div>
+
+        <!-- Cross-System Story Banner -->
+        <div class="card story-banner" id="analysisStoryBanner">
+          <div class="story-banner__score">
+            <div class="score-ring" id="analysisScoreRing">
+              <span id="analysisHarmonyValue">--</span>
+              <small>/ 100</small>
+            </div>
+            <div>
+              <span class="badge badge-teal" id="analysisHarmonyLabel">Analyzing...</span>
+              <h3 id="analysisStoryHeadline">Loading your lifestyle story...</h3>
+              <p id="analysisStorySummary"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cross-Factor Connections -->
+        <div class="section-block">
+          <h3 class="sub-heading">Cross-Habit Physiological Connections Detected</h3>
+          <div class="connections-grid" id="crossConnectionsGrid"></div>
+        </div>
+
+        <!-- 6 Core Domain Cause-and-Effect Cards -->
+        <div class="section-block">
+          <h3 class="sub-heading">System-by-System Physiological Breakdown</h3>
+          <div class="analysis-cards-grid" id="analysisCardsGrid"></div>
+        </div>
+
+        <div class="disclaimer-banner">
+          <strong>Educational Insight Notice:</strong> These explanations describe normal human physiology and general lifestyle science based on the habits you entered. LifeSync does not diagnose diseases or provide medical treatment advice.
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION E: SMART DASHBOARD
+    ========================================================== -->
+    <section id="section-dashboard" class="page-section" aria-labelledby="dashboard-title">
+      <div class="container">
+        <div class="page-header">
+          <div>
+            <span class="section-kicker">Overview &amp; Trends</span>
+            <h2 id="dashboard-title">Smart Lifestyle Dashboard</h2>
+            <p id="dashboardSubtitle">Real-time synthesis of your latest logged habits and 7-day trends.</p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn btn-secondary" data-goto="tracker">+ Log / Update Day</button>
+            <button type="button" class="btn btn-primary" data-goto="body-map">Inspect Body Map</button>
+          </div>
+        </div>
+
+        <!-- Daily Lifestyle Summary KPI Row -->
+        <div class="kpi-grid" id="dashboardKpiGrid"></div>
+
+        <!-- Charts Row -->
+        <div class="charts-grid">
+          <div class="card chart-card">
+            <div class="card__header">
+              <div>
+                <h3>Weekly Lifestyle Trends</h3>
+                <small>Sleep, Focus, Stress &amp; Harmony over the last 7 logged days</small>
+              </div>
+              <div class="chart-legend" id="trendChartLegend">
+                <span><i class="leg-dot leg-teal"></i>Harmony/10</span>
+                <span><i class="leg-dot leg-blue"></i>Sleep (h)</span>
+                <span><i class="leg-dot leg-green"></i>Focus</span>
+                <span><i class="leg-dot leg-coral"></i>Stress</span>
+              </div>
+            </div>
+            <div class="chart-canvas-wrap" id="weeklyTrendChart"></div>
+          </div>
+
+          <div class="card chart-card">
+            <div class="card__header">
+              <div>
+                <h3>Habit Balance Snapshot</h3>
+                <small>How today's 7 pillars compare against healthy daily ranges</small>
+              </div>
+            </div>
+            <div class="chart-canvas-wrap" id="habitBalanceChart"></div>
+          </div>
+        </div>
+
+        <!-- 4 Focused Analysis Panels + Safe Suggestions -->
+        <div class="dashboard-analysis-grid" id="dashboardAnalysisGrid"></div>
+
+        <div class="card suggestions-card">
+          <div class="card__header">
+            <div>
+              <h3>Personalized, Safe Lifestyle Suggestions</h3>
+              <small>Gentle, actionable steps tailored to your current metrics</small>
+            </div>
+            <span class="badge badge-green">Educational &amp; Non-Medical</span>
+          </div>
+          <div class="suggestions-list" id="dashboardSuggestions"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION F: INTERACTIVE BODY CONNECTION VISUALIZATION
+    ========================================================== -->
+    <section id="section-body-map" class="page-section" aria-labelledby="bodymap-title">
+      <div class="container">
+        <div class="page-header">
+          <div>
+            <span class="section-kicker">Interactive Physiology Explorer</span>
+            <h2 id="bodymap-title">Body Connection Visualization</h2>
+            <p>Select any lifestyle factor—or click an organ system on the illustration—to see how daily habits ripple through your body.</p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn btn-secondary" id="bodyResetBtn">Show All Connections</button>
+          </div>
+        </div>
+
+        <!-- Factor Selector Pills -->
+        <div class="factor-pills" id="factorPills" role="tablist" aria-label="Lifestyle Factors"></div>
+
+        <div class="bodymap-layout">
+          <!-- Interactive SVG Human Body -->
+          <div class="card bodymap-canvas-card">
+            <div class="bodymap-legend">
+              <span>Click a glowing system or pick a habit above</span>
+              <span class="badge badge-blue" id="activeFactorBadge">Sleep Patterns</span>
+            </div>
+
+            <div class="svg-body-wrapper">
+              <svg id="humanBodySvg" viewBox="0 0 360 540" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive Human Body Systems Illustration">
+                <defs>
+                  <linearGradient id="silhouetteGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#e0f2fe" />
+                    <stop offset="100%" stop-color="#d1fae5" />
+                  </linearGradient>
+                  <filter id="glowFilter" x="-30%" y="-30%" width="160%" height="160%">
+                    <feGaussianBlur stdDeviation="5" result="blur" />
+                    <feMerge>
+                      <feMergeNode in="blur" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+                </defs>
+
+                <!-- Human Body Silhouette -->
+                <g class="body-silhouette">
+                  <!-- Head & Neck -->
+                  <ellipse cx="180" cy="64" rx="34" ry="42" fill="url(#silhouetteGrad)" stroke="#7dd3fc" stroke-width="2" />
+                  <rect x="165" y="102" width="30" height="22" rx="8" fill="url(#silhouetteGrad)" stroke="#7dd3fc" stroke-width="1.5" />
+                  <!-- Torso -->
+                  <path d="M120 130 C120 118, 240 118, 240 130 L248 255 C248 282, 232 308, 224 316 L136 316 C128 308, 112 282, 112 255 Z" fill="url(#silhouetteGrad)" stroke="#7dd3fc" stroke-width="2" />
+                  <!-- Left Arm -->
+                  <path d="M118 132 L82 225 C77 240, 88 248, 98 236 L122 175 Z" fill="url(#silhouetteGrad)" stroke="#7dd3fc" stroke-width="2" />
+                  <!-- Right Arm -->
+                  <path d="M242 132 L278 225 C283 240, 272 248, 262 236 L238 175 Z" fill="url(#silhouetteGrad)" stroke="#7dd3fc" stroke-width="2" />
+                  <!-- Legs -->
+                  <path d="M138 316 L132 485 C132 498, 158 498, 160 485 L172 342 L188 342 L200 485 C202 498, 228 498, 228 485 L222 316 Z" fill="url(#silhouetteGrad)" stroke="#7dd3fc" stroke-width="2" />
+                </g>
+
+                <!-- Circulatory Vessel Paths (subtle background network) -->
+                <g class="body-system" data-system="cardiovascular" tabindex="0">
+                  <path d="M180 170 L180 300 M180 185 L140 215 M180 185 L220 215 M168 300 L150 440 M192 300 L210 440" class="vessel-path" />
+                  <path d="M190 165 C190 155, 206 155, 206 168 C206 180, 190 190, 190 190 C190 190, 174 180, 174 168 C174 155, 190 155, 190 165 Z" class="organ-shape organ-heart" />
+                  <circle cx="190" cy="172" r="24" class="organ-halo" />
+                  <text x="275" y="176" class="organ-label">Heart &amp; Vessels</text>
+                  <line x1="214" y1="172" x2="270" y2="172" class="callout-line" />
+                </g>
+
+                <!-- Brain & Nervous System -->
+                <g class="body-system" data-system="nervous" tabindex="0">
+                  <path d="M160 54 C160 36, 200 36, 200 54 C205 62, 198 76, 180 76 C162 76, 155 62, 160 54 Z" class="organ-shape organ-brain" />
+                  <line x1="180" y1="76" x2="180" y2="145" class="nerve-spine" />
+                  <circle cx="180" cy="56" r="26" class="organ-halo" />
+                  <text x="242" y="54" class="organ-label">Brain &amp; Nervous</text>
+                  <line x1="204" y1="54" x2="238" y2="54" class="callout-line" />
+                </g>
+
+                <!-- Eyes & Circadian -->
+                <g class="body-system" data-system="circadian" tabindex="0">
+                  <ellipse cx="168" cy="65" rx="6" ry="3.5" class="organ-shape organ-eyes" />
+                  <ellipse cx="192" cy="65" rx="6" ry="3.5" class="organ-shape organ-eyes" />
+                  <circle cx="180" cy="65" r="22" class="organ-halo" />
+                  <text x="26" y="70" class="organ-label">Eyes &amp; Circadian</text>
+                  <line x1="112" y1="67" x2="158" y2="65" class="callout-line" />
+                </g>
+
+                <!-- Digestive & Metabolic System -->
+                <g class="body-system" data-system="digestive" tabindex="0">
+                  <path d="M164 218 C156 218, 154 240, 170 245 C186 250, 198 238, 192 224 C188 214, 174 218, 164 218 Z" class="organ-shape organ-stomach" />
+                  <rect x="155" y="252" width="50" height="34" rx="14" class="organ-shape organ-gut" />
+                  <circle cx="178" cy="248" r="30" class="organ-halo" />
+                  <text x="16" y="254" class="organ-label">Digestive &amp; Gut</text>
+                  <line x1="100" y1="250" x2="152" y2="250" class="callout-line" />
+                </g>
+
+                <!-- Muscular & Cellular Recovery -->
+                <g class="body-system" data-system="muscular" tabindex="0">
+                  <path d="M132 146 C122 162, 120 185, 130 198 C138 186, 142 162, 132 146 Z" class="organ-shape organ-muscle" />
+                  <path d="M228 146 C238 162, 240 185, 230 198 C222 186, 218 162, 228 146 Z" class="organ-shape organ-muscle" />
+                  <path d="M148 338 C142 368, 144 405, 156 416 C164 400, 164 366, 148 338 Z" class="organ-shape organ-muscle" />
+                  <path d="M212 338 C218 368, 216 405, 204 416 C196 400, 196 366, 212 338 Z" class="organ-shape organ-muscle" />
+                  <circle cx="152" cy="378" r="24" class="organ-halo" />
+                  <text x="242" y="382" class="organ-label">Muscles &amp; Repair</text>
+                  <line x1="216" y1="378" x2="238" y2="378" class="callout-line" />
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Interactive Explanation Panel -->
+          <div class="card bodymap-detail-card" id="bodyMapDetailPanel">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION G: WEEKLY REPORT
+    ========================================================== -->
+    <section id="section-weekly-report" class="page-section" aria-labelledby="weekly-title">
+      <div class="container">
+        <div class="page-header">
+          <div>
+            <span class="section-kicker">7-Day Comparison &amp; Reflection</span>
+            <h2 id="weekly-title">Weekly Lifestyle Report</h2>
+            <p>Compare daily lifestyle patterns, spot positive momentum, and see gentle opportunities for the week ahead.</p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn btn-ghost" id="resetSampleDataBtn">Reset Demo Sample Data</button>
+            <button type="button" class="btn btn-secondary" onclick="window.print()">Print / Save PDF</button>
+          </div>
+        </div>
+
+        <!-- Weekly Averages Summary -->
+        <div class="kpi-grid" id="weeklyKpiGrid"></div>
+
+        <!-- Weekly Charts -->
+        <div class="charts-grid">
+          <div class="card chart-card">
+            <div class="card__header">
+              <div>
+                <h3>Sleep vs. Mental Focus Comparison</h3>
+                <small>See how nightly rest tracks alongside daytime concentration</small>
+              </div>
+            </div>
+            <div class="chart-canvas-wrap" id="weeklySleepFocusChart"></div>
+          </div>
+
+          <div class="card chart-card">
+            <div class="card__header">
+              <div>
+                <h3>Hydration, Activity &amp; Screen Time</h3>
+                <small>Daily physical habits across your recent 7-day window</small>
+              </div>
+            </div>
+            <div class="chart-canvas-wrap" id="weeklyHabitsBarChart"></div>
+          </div>
+        </div>
+
+        <!-- Positive Changes & Areas Needing Attention -->
+        <div class="two-col-grid">
+          <div class="card report-list-card report-positive">
+            <div class="card__header">
+              <h3>Positive Changes &amp; Strengths</h3>
+              <span class="badge badge-green">Momentum</span>
+            </div>
+            <div id="weeklyPositivesList" class="report-items"></div>
+          </div>
+
+          <div class="card report-list-card report-attention">
+            <div class="card__header">
+              <h3>Areas That May Need Attention</h3>
+              <span class="badge badge-amber">Gentle Focus</span>
+            </div>
+            <div id="weeklyAttentionList" class="report-items"></div>
+          </div>
+        </div>
+
+        <!-- Simple Pattern Explanations -->
+        <div class="card report-narrative-card">
+          <div class="card__header">
+            <h3>Simple Weekly Pattern Explanations</h3>
+            <span class="badge badge-teal">Plain-Language Synthesis</span>
+          </div>
+          <div id="weeklyNarrativeList" class="narrative-grid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <div>
+        <strong>LifeSync</strong> — <em>"Every Action Writes a Story."</em>
+        <p class="muted-text">Built for BETATHON 2026 · Educational lifestyle awareness tool. Not medical advice or diagnosis.</p>
+      </div>
+      <div class="footer-links">
+        <button class="link-btn" data-goto="home">Home</button>
+        <button class="link-btn" data-goto="tracker">Tracker</button>
+        <button class="link-btn" data-goto="analysis">Analysis</button>
+        <button class="link-btn" data-goto="dashboard">Dashboard</button>
+        <button class="link-btn" data-goto="body-map">Body Map</button>
+        <button class="link-btn" data-goto="weekly-report">Weekly Report</button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/static/js/charts.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
